@@ -44,10 +44,11 @@ agreement without requiring another interview skill.
 
 ### Utilities
 
-| Skill                 | What it does                                                                                                                                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `commit`              | Creates a conventional commit message for staged changes.                                                                                                                                                 |
-| `create-asana-ticket` | Creates well-formed Asana tickets using a vertical-slice, outcome-focused template and a confirmation-first workflow.                                                                                     |
+| Skill                     | What it does                                                                                                                                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commit`                  | Creates a conventional commit message for staged changes.                                                                                                                                                 |
+| `configure-agent-tooling` | Audits a JS/TS project's `package.json` dependencies, discovers official MCP servers and agent skills for the stack, and configures approved tooling at the project level for chosen AI coding tools.     |
+| `create-asana-ticket`     | Creates well-formed Asana tickets using a vertical-slice, outcome-focused template and a confirmation-first workflow.                                                                                     |
 | `explain`             | Read-only mode: answers questions about the project without changing anything.                                                                                                                            |
 | `init-monorepo`       | Bootstraps a fresh TypeScript pnpm monorepo with the house defaults (Biome, cspell, lefthook, Turbo, CI, and more).                                                                                       |
 | `knowledge-catalogue` | Sets up and maintains an agent-loadable Open Knowledge Format catalogue under `docs/knowledge/` for durable implemented conventions, data assets, and operational facts.                                  |
