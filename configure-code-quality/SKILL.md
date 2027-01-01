@@ -88,6 +88,7 @@ Create or update the approved configuration files:
   - Use Lefthook v2 `jobs:` syntax.
   - Keep `pre-commit` formatting and linting jobs ordered (sequential) when both use `stage_fixed: true` so they do not race on the same staged files.
   - Scope `pre-commit` jobs with `glob` and `{staged_files}` so commits stay fast; run full-repo checks on `pre-push`.
+  - If `betterleaks` is enabled and the repo contains placeholder files (e.g., `.env.example`) or vendored third-party docs (e.g., `.agents/skills/`), create a `.betterleaks.toml` (`[extend] useDefault = true` with narrow path allowlists) and pass `--config .betterleaks.toml` in `pre-commit` so local hooks and CI secret scanning share the same config.
   - If the repo uses a tool that emits interactive prompts or telemetry errors in headless/hook environments, configure non-interactive flags.
 - **VS Code / Cursor settings** (if approved): add `.vscode/extensions.json` and `.vscode/settings.json` with any framework-specific formatter/linter selectors from the official docs, and un-ignore those specific files in `.gitignore` if `.vscode/*` is ignored.
 - **Sync git hooks:** always run `lefthook install` **after** writing `lefthook.yml` (and verify `.git/hooks/pre-commit` and `.git/hooks/pre-push` were created).
