@@ -98,6 +98,7 @@ Create or update the approved configuration files:
   - Provide clear, non-interactive commands: `test` (fast unit default), `test:unit`, `test:unit:watch`, `test:component` (if applicable), `test:e2e` (if applicable), `test:coverage`, and `test:all`.
 - **Ignore generated artifacts:** add test outputs and caches (e.g., `.features-gen/`, `coverage/`, `playwright-report/`, `test-results/`, `.pytest_cache/`) to `.gitignore`, formatter ignores (`.prettierignore`), and linter ignores (`eslint.config.*`) so test runs never pollute git status or break lint/format checks.
 - **Git hooks (if approved):** add the fast unit test job to `lefthook.yml` `pre-push` (or existing hook runner) and re-run `lefthook install` so hooks stay synced.
+- **Agent instructions (`AGENTS.md` / `CLAUDE.md`):** add a concise `## Testing` section documenting the configured test layers, file-naming conventions, explicit guardrails (e.g., no `jsdom` / Testing Library when using real-browser component tests), and validation commands so future agents write tests in the right layer without guessing. If newly added test frameworks publish official agent skills (e.g., `playwright-bdd`), note that `/configure-agent-tooling` can install them.
 
 ### 6. Write real baseline tests for every configured layer
 
