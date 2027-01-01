@@ -32,7 +32,7 @@ Mention any existing config files found in the repo so the user can see what is 
 
 Read in parallel:
 
-- Root `package.json` (`dependencies`, `devDependencies`, `scripts`, `packageManager`).
+- Root `package.json` (`dependencies`, `devDependencies`, `scripts`, `packageManager`, `devEngines`).
 - If this is a workspace/monorepo (`pnpm-workspace.yaml` or `workspaces` in root `package.json`), scan workspace `package.json` files to collect the union of key framework/platform dependencies (skip `node_modules/`).
 - Existing agent configs so nothing is duplicated:
   - `.agents/plugins/` and `.agents/skills/`
@@ -40,7 +40,7 @@ Read in parallel:
   - `.cursor/mcp.json` and `.vscode/mcp.json`
   - `AGENTS.md` and `CLAUDE.md` (note what stack guidance is already documented)
 
-Detect the repo's package manager (`pnpm`, `npm`, `yarn`, or `bun`) from `packageManager` or lockfiles so skill CLI commands use the right runner (e.g., `pnpm dlx skills` vs `npx skills`).
+Detect the repo's package manager (`pnpm`, `npm`, `yarn`, or `bun`) from `devEngines.packageManager`, `packageManager`, or lockfiles so both skill CLI commands and any stdio MCP server configs use the right runner (e.g., `pnpm dlx` vs `npx`).
 
 ### 3. Research official agentic configs per dependency group
 
@@ -105,6 +105,11 @@ Write or merge only the user-approved MCP servers for each tool selected in Step
 
 - **VS Code:** Add or merge entries into `.vscode/mcp.json` under `"servers"` using `{ "type": "http", "url": "<url>" }` (preserving any existing format).
 
+- **Stdio MCP servers (`command` / `args`):** When a server is distributed as an npm package rather than a Streamable HTTP endpoint, **match the repo's package manager** instead of blindly copying `npx` from upstream docs (`npm` 11+ aborts with `EBADDEVENGINES` when `npx` runs inside a workspace whose `package.json` enforces `devEngines.packageManager` for `pnpm`, `yarn`, or `bun`):
+  - `pnpm`: `"command": "pnpm"`, `"args": ["--silent", "dlx", "<pkg>"]` (`--silent` prevents `pnpm` output from polluting the MCP stdio stream)
+  - `bun`: `"command": "bunx"`, `"args": ["<pkg>"]`
+  - `npm`: `"command": "npx"`, `"args": ["-y", "<pkg>"]`
+
 ### 6. Install approved agent skills selectively
 
 For each approved skills repository:
@@ -142,4 +147,5 @@ For each approved skills repository:
 - **Never guess MCP URLs or skill names** — always verify via web search and `skills add --list`.
 - **Never bulk-install unrelated skills** from large vendor repos; keep `.agents/skills/` lean and matched to the project's actual dependencies.
 - **Always preserve existing entries** when editing `.mcp.json`, `.cursor/mcp.json`, or `.vscode/mcp.json`.
+- **Match the repo's package manager for stdio MCP servers** — use `pnpm --silent dlx` / `bunx` instead of `npx` in non-npm repos so `devEngines.packageManager` does not trigger `EBADDEVENGINES`.
 - **Never commit or push** without explicit user confirmation.
